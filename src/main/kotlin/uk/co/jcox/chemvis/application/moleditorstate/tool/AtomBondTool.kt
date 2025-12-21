@@ -20,6 +20,7 @@ import uk.co.jcox.chemvis.cvengine.Camera2D
 import uk.co.jcox.chemvis.cvengine.IRenderTargetContext
 import uk.co.jcox.chemvis.cvengine.IResourceManager
 import uk.co.jcox.chemvis.cvengine.InputManager
+import kotlin.math.truncate
 
 class AtomBondTool(
     toolViewUI: AtomBondToolView,
@@ -62,6 +63,7 @@ class AtomBondTool(
         val atomReplacementAction = AtomReplacementAction(molInsertion.srcAtom, toolViewUI.getInsert())
         actionManager.executeAction(atomReplacementAction)
         toolMode = Mode.PostReplacement(molInsertion.srcAtom)
+        molInsertion.srcAtom.visible = true
     }
 
 
@@ -135,6 +137,7 @@ class AtomBondTool(
     private fun autoMoveGroup(checkAgainst: ChemAtom, applier: ChemAtom) {
         val leftTest = ChemAtom.RelationalPos.LEFT.mod + applier.getWorldPosition()
         val rightTest = ChemAtom.RelationalPos.RIGHT.mod + applier.getWorldPosition()
+
 
         val leftDistance = checkAgainst.getWorldPosition().distance(leftTest)
         val rightDistance = checkAgainst.getWorldPosition().distance(rightTest)

@@ -10,7 +10,7 @@ class ChemAtom (
     val parent: ChemMolecule
 ) : ChemObject(localPos, linker) {
 
-    var visible = true
+    public var visible = true
     var implicitHydrogenPos: RelationalPos = RelationalPos.RIGHT
 
     fun getWorldPosition() : Vector3f {

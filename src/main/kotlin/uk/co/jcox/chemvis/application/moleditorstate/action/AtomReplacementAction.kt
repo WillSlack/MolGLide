@@ -29,7 +29,7 @@ class AtomReplacementAction (
         levelContainer.chemManager.recalculate(atom.parent.molManagerLink)
 
 
-        atom.visible = oldAtom != AtomInsert.CARBON
+        //atom.visible = oldAtom != AtomInsert.CARBON
     }
 
 
