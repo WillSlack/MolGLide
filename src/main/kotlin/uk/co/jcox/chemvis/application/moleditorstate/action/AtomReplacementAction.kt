@@ -23,11 +23,17 @@ class AtomReplacementAction (
 
     }
 
+    public fun setAtomVisible() {
+        atom.visible = true
+    }
+
     override fun undo(levelContainer: LevelContainer) {
+        // is oldAtom set here correctly?
+        
+        oldAtom = levelContainer.chemManager.getAtomInsert(atom.molManagerLink)
         levelContainer.chemManager.replace(atom.molManagerLink, oldAtom)
 
         levelContainer.chemManager.recalculate(atom.parent.molManagerLink)
-
 
         //atom.visible = oldAtom != AtomInsert.CARBON
     }

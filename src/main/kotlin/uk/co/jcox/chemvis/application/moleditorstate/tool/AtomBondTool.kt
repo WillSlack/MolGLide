@@ -63,7 +63,6 @@ class AtomBondTool(
         val atomReplacementAction = AtomReplacementAction(molInsertion.srcAtom, toolViewUI.getInsert())
         actionManager.executeAction(atomReplacementAction)
         toolMode = Mode.PostReplacement(molInsertion.srcAtom)
-        molInsertion.srcAtom.visible = true
     }
 
 

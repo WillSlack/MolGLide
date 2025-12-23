@@ -3,6 +3,8 @@ package uk.co.jcox.chemvis.application.moleditorstate
 import uk.co.jcox.chemvis.application.graph.LevelContainer
 import uk.co.jcox.chemvis.application.moleditorstate.action.IAction
 
+import uk.co.jcox.chemvis.application.moleditorstate.action.AtomReplacementAction
+
 class ActionManager (
     private val levelContainer: LevelContainer
 ) {
@@ -19,6 +21,12 @@ class ActionManager (
     fun undoLastAction() {
         if (pastActions.isNotEmpty()) {
             val last = pastActions.removeLast()
+            if (last is AtomReplacementAction){
+                // logic for if there is a single group left
+                //atom = last.getAtom()
+                
+                last.setAtomVisible()
+            }
             last.undo(levelContainer)
             discardedActions.addLast(last)
         }
